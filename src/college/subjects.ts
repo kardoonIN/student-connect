@@ -1,0 +1,578 @@
+// SAMPLE DATA. Replace it with your own syllabus. Codes here are made up.
+/** Subjects by programme id (see programmes.ts) and semester. "lab" and "elective" are marked; the rest is theory. */
+export type Subject = { name: string; code?: string; kind?: "lab" | "elective" };
+
+export const SUBJECTS: Record<string, Partial<Record<number, Subject[]>>> = {
+  "btech-cse": {
+    1: [
+      { name: "Engineering Physics", code: "CSE101" },
+      { name: "Engineering Chemistry", code: "CSE102" },
+      { name: "Linear Algebra and Calculus", code: "CSE103" },
+      { name: "Environment & Sustainability", code: "CSE104" },
+      { name: "Engineering Physics Lab", code: "CSE105", kind: "lab" },
+    ],
+    2: [
+      { name: "Engineering Physics", code: "CSE201" },
+      { name: "Engineering Chemistry", code: "CSE202" },
+      { name: "Engineering Mathematics-II", code: "CSE203" },
+      { name: "Environment and Ecology", code: "CSE204" },
+      { name: "Engineering Physics Lab", code: "CSE205", kind: "lab" },
+    ],
+    3: [
+      { name: "Data Structures", code: "CSE301" },
+      { name: "Digital Logic and Computer Organization", code: "CSE302" },
+      { name: "Discrete Structures and Theory of Logic", code: "CSE303" },
+      { name: "Maths-IV (PDE, Probability and Statistics)", code: "CSE304" },
+      { name: "Laser System and its Applications", code: "CSE305", kind: "elective" },
+      { name: "Data Structures Using C Lab", code: "CSE306", kind: "lab" },
+    ],
+    4: [
+      { name: "Operating System", code: "CSE401" },
+      { name: "Object Oriented Programming Using Java", code: "CSE402" },
+      { name: "Theory of Automata and Formal Languages", code: "CSE403" },
+      { name: "Maths-IV (PDE, Probability and Statistics)", code: "CSE404" },
+      { name: "Laser System and its Applications", code: "CSE405", kind: "elective" },
+      { name: "Operating System Lab", code: "CSE406", kind: "lab" },
+    ],
+    5: [
+      { name: "Database Management System", code: "CSE501" },
+      { name: "Design and Analysis of Algorithm", code: "CSE502" },
+      { name: "Compiler Design", code: "CSE503" },
+      { name: "Computer Graphics", code: "CSE504", kind: "elective" },
+      { name: "Database Management System Lab", code: "CSE505", kind: "lab" },
+    ],
+    6: [
+      { name: "Software Engineering", code: "CSE601" },
+      { name: "Artificial Intelligence", code: "CSE602" },
+      { name: "Computer Networks", code: "CSE603" },
+      { name: "Natural Language Processing", code: "CSE604", kind: "elective" },
+      { name: "Software Engineering Lab", code: "CSE605", kind: "lab" },
+    ],
+    7: [
+      { name: "Project Management and Entrepreneurship", code: "CSE701" },
+      { name: "Internet of Things", code: "CSE702", kind: "elective" },
+      { name: "Project", code: "CSE703", kind: "lab" },
+    ],
+    8: [
+      { name: "Project / Industrial Project", code: "CSE801", kind: "lab" },
+    ],
+  },
+  "btech-cse-ai": {
+    1: [
+      { name: "Engineering Physics", code: "CSEA101" },
+      { name: "Engineering Chemistry", code: "CSEA102" },
+      { name: "Linear Algebra and Calculus", code: "CSEA103" },
+      { name: "Environment & Sustainability", code: "CSEA104" },
+      { name: "Engineering Physics Lab", code: "CSEA105", kind: "lab" },
+    ],
+    2: [
+      { name: "Engineering Physics", code: "CSEA201" },
+      { name: "Engineering Chemistry", code: "CSEA202" },
+      { name: "Engineering Mathematics-II", code: "CSEA203" },
+      { name: "Environment and Ecology", code: "CSEA204" },
+      { name: "Engineering Physics Lab", code: "CSEA205", kind: "lab" },
+    ],
+    3: [
+      { name: "Data Structures", code: "CSEA301" },
+      { name: "Digital Logic and Computer Organization", code: "CSEA302" },
+      { name: "Discrete Structures and Theory of Logic", code: "CSEA303" },
+      { name: "Maths-IV (PDE, Probability and Statistics)", code: "CSEA304" },
+      { name: "Laser System and its Applications", code: "CSEA305", kind: "elective" },
+      { name: "Data Structures Using C Lab", code: "CSEA306", kind: "lab" },
+    ],
+    4: [
+      { name: "Operating System", code: "CSEA401" },
+      { name: "Object Oriented Programming Using Java", code: "CSEA402" },
+      { name: "Theory of Automata and Formal Languages", code: "CSEA403" },
+      { name: "Maths-IV (PDE, Probability and Statistics)", code: "CSEA404" },
+      { name: "Laser System and its Applications", code: "CSEA405", kind: "elective" },
+      { name: "Operating System Lab", code: "CSEA406", kind: "lab" },
+    ],
+    5: [
+      { name: "Database Management System", code: "CSEA501" },
+      { name: "Design and Analysis of Algorithm", code: "CSEA502" },
+      { name: "Artificial Intelligence", code: "CSEA503" },
+      { name: "Mathematics for AI and Data Science", code: "CSEA504", kind: "elective" },
+      { name: "Database Management System Lab", code: "CSEA505", kind: "lab" },
+    ],
+    6: [
+      { name: "Machine Learning Techniques", code: "CSEA601" },
+      { name: "Distributed System", code: "CSEA602" },
+      { name: "Computer Networks", code: "CSEA603" },
+      { name: "Image Analytics", code: "CSEA604", kind: "elective" },
+      { name: "Machine Learning Lab", code: "CSEA605", kind: "lab" },
+    ],
+    7: [
+      { name: "Project Management and Entrepreneurship", code: "CSEA701" },
+      { name: "Internet of Things", code: "CSEA702", kind: "elective" },
+      { name: "Project", code: "CSEA703", kind: "lab" },
+    ],
+    8: [
+      { name: "Project / Industrial Project", code: "CSEA801", kind: "lab" },
+    ],
+  },
+  "btech-ece": {
+    1: [
+      { name: "Engineering Physics", code: "ECE101" },
+      { name: "Engineering Chemistry", code: "ECE102" },
+      { name: "Linear Algebra and Calculus", code: "ECE103" },
+      { name: "Environment & Sustainability", code: "ECE104" },
+      { name: "Engineering Physics Lab", code: "ECE105", kind: "lab" },
+    ],
+    2: [
+      { name: "Engineering Physics", code: "ECE201" },
+      { name: "Engineering Chemistry", code: "ECE202" },
+      { name: "Engineering Mathematics-II", code: "ECE203" },
+      { name: "Environment and Ecology", code: "ECE204" },
+      { name: "Engineering Physics Lab", code: "ECE205", kind: "lab" },
+    ],
+    3: [
+      { name: "Electronics Devices and Circuits", code: "ECE301" },
+      { name: "Digital Logic Design", code: "ECE302" },
+      { name: "Electromagnetic Field Theory and Wave Propagation", code: "ECE303" },
+      { name: "Maths-IV (PDE, Probability and Statistics)", code: "ECE304" },
+      { name: "Laser System and its Applications", code: "ECE305", kind: "elective" },
+      { name: "Electronics Devices & Circuit Lab", code: "ECE306", kind: "lab" },
+    ],
+    4: [
+      { name: "Computer Organization and Architecture", code: "ECE401" },
+      { name: "Network Analysis and Synthesis", code: "ECE402" },
+      { name: "Signal System", code: "ECE403" },
+      { name: "Maths-IV (PDE, Probability and Statistics)", code: "ECE404" },
+      { name: "Laser System and its Applications", code: "ECE405", kind: "elective" },
+      { name: "Computer Organisation and Architecture Lab", code: "ECE406", kind: "lab" },
+    ],
+    5: [
+      { name: "Integrated Circuits", code: "ECE501" },
+      { name: "Microprocessor & Microcontroller", code: "ECE502" },
+      { name: "Principles of Communication", code: "ECE503" },
+      { name: "Digital Signal Processing", code: "ECE504", kind: "elective" },
+      { name: "Integrated Circuits Lab", code: "ECE505", kind: "lab" },
+    ],
+    6: [
+      { name: "Digital Communication", code: "ECE601" },
+      { name: "Control System", code: "ECE602" },
+      { name: "Microwave and RADAR Engineering", code: "ECE603" },
+      { name: "Microcontroller & Embedded System Design", code: "ECE604", kind: "elective" },
+      { name: "Communication Engineering Lab II", code: "ECE605", kind: "lab" },
+    ],
+    7: [
+      { name: "Project Management and Entrepreneurship", code: "ECE701" },
+      { name: "Wireless & Mobile Communication", code: "ECE702", kind: "elective" },
+      { name: "Project I", code: "ECE703", kind: "lab" },
+    ],
+    8: [
+      { name: "Project II / Industrial Project", code: "ECE801", kind: "lab" },
+    ],
+  },
+  "btech-ee": {
+    1: [
+      { name: "Engineering Physics", code: "EE101" },
+      { name: "Engineering Chemistry", code: "EE102" },
+      { name: "Linear Algebra and Calculus", code: "EE103" },
+      { name: "Environment & Sustainability", code: "EE104" },
+      { name: "Engineering Physics Lab", code: "EE105", kind: "lab" },
+    ],
+    2: [
+      { name: "Engineering Physics", code: "EE201" },
+      { name: "Engineering Chemistry", code: "EE202" },
+      { name: "Engineering Mathematics-II", code: "EE203" },
+      { name: "Environment and Ecology", code: "EE204" },
+      { name: "Engineering Physics Lab", code: "EE205", kind: "lab" },
+    ],
+    3: [
+      { name: "Electromagnetic Field Theory", code: "EE301" },
+      { name: "Electrical Measurements and Instrumentation", code: "EE302" },
+      { name: "Basic Signals and Systems", code: "EE303" },
+      { name: "Maths-IV (PDE, Probability and Statistics)", code: "EE304" },
+      { name: "Laser System and its Applications", code: "EE305", kind: "elective" },
+      { name: "Basic Signals & Systems Lab", code: "EE306", kind: "lab" },
+    ],
+    4: [
+      { name: "Analog and Digital Electronics", code: "EE401" },
+      { name: "Electrical Machine-I", code: "EE402" },
+      { name: "Network Analysis and Synthesis", code: "EE403" },
+      { name: "Maths-IV (PDE, Probability and Statistics)", code: "EE404" },
+      { name: "Laser System and its Applications", code: "EE405", kind: "elective" },
+      { name: "Analog & Digital Electronics Lab", code: "EE406", kind: "lab" },
+    ],
+    5: [
+      { name: "Power System-I", code: "EE501" },
+      { name: "Control System", code: "EE502" },
+      { name: "Electrical Machines-II", code: "EE503" },
+      { name: "Robotics", code: "EE504", kind: "elective" },
+      { name: "Power System-I Lab", code: "EE505", kind: "lab" },
+    ],
+    6: [
+      { name: "Power System-II", code: "EE601" },
+      { name: "Microprocessor and Microcontroller", code: "EE602" },
+      { name: "Power Electronics", code: "EE603" },
+      { name: "Special Electrical Machines", code: "EE604", kind: "elective" },
+      { name: "Power System-II Lab", code: "EE605", kind: "lab" },
+    ],
+    7: [
+      { name: "Project Management and Entrepreneurship", code: "EE701" },
+      { name: "Embedded Systems", code: "EE702", kind: "elective" },
+      { name: "Project", code: "EE703", kind: "lab" },
+    ],
+    8: [
+      { name: "Project / Industrial Project", code: "EE801", kind: "lab" },
+    ],
+  },
+  "btech-me": {
+    1: [
+      { name: "Engineering Physics", code: "ME101" },
+      { name: "Engineering Chemistry", code: "ME102" },
+      { name: "Linear Algebra and Calculus", code: "ME103" },
+      { name: "Environment & Sustainability", code: "ME104" },
+      { name: "Engineering Physics Lab", code: "ME105", kind: "lab" },
+    ],
+    2: [
+      { name: "Engineering Physics", code: "ME201" },
+      { name: "Engineering Chemistry", code: "ME202" },
+      { name: "Engineering Mathematics-II", code: "ME203" },
+      { name: "Environment and Ecology", code: "ME204" },
+      { name: "Engineering Physics Lab", code: "ME205", kind: "lab" },
+    ],
+    3: [
+      { name: "Thermodynamics", code: "ME301" },
+      { name: "Fluid Mechanics", code: "ME302" },
+      { name: "Materials Engineering", code: "ME303" },
+      { name: "Maths-IV (PDE, Probability and Statistics)", code: "ME304" },
+      { name: "Laser System and its Applications", code: "ME305", kind: "elective" },
+      { name: "Fluid Mechanics Lab", code: "ME306", kind: "lab" },
+    ],
+    4: [
+      { name: "Applied Thermodynamics", code: "ME401" },
+      { name: "Mechanics of Materials", code: "ME402" },
+      { name: "Manufacturing Processes", code: "ME403" },
+      { name: "Maths-IV (PDE, Probability and Statistics)", code: "ME404" },
+      { name: "Laser System and its Applications", code: "ME405", kind: "elective" },
+      { name: "Applied Thermodynamics Lab", code: "ME406", kind: "lab" },
+    ],
+    5: [
+      { name: "Heat and Mass Transfer", code: "ME501" },
+      { name: "Machine Design", code: "ME502" },
+      { name: "Unconventional Manufacturing Processes", code: "ME503" },
+      { name: "I.C. Engine", code: "ME504", kind: "elective" },
+      { name: "Heat Transfer Lab", code: "ME505", kind: "lab" },
+    ],
+    6: [
+      { name: "Refrigeration and Air Conditioning", code: "ME601" },
+      { name: "Theory of Machines", code: "ME602" },
+      { name: "Industrial Engineering", code: "ME603" },
+      { name: "Fluid Machinery", code: "ME604", kind: "elective" },
+      { name: "Refrigeration and Air Conditioning Lab", code: "ME605", kind: "lab" },
+    ],
+    7: [
+      { name: "Project Management and Entrepreneurship", code: "ME701" },
+      { name: "Additive Manufacturing", code: "ME702", kind: "elective" },
+      { name: "Project", code: "ME703", kind: "lab" },
+    ],
+    8: [
+      { name: "Project / Industrial Project", code: "ME801", kind: "lab" },
+    ],
+  },
+  "btech-ce": {
+    1: [
+      { name: "Engineering Physics", code: "CE101" },
+      { name: "Engineering Chemistry", code: "CE102" },
+      { name: "Linear Algebra and Calculus", code: "CE103" },
+      { name: "Environment & Sustainability", code: "CE104" },
+      { name: "Engineering Physics Lab", code: "CE105", kind: "lab" },
+    ],
+    2: [
+      { name: "Engineering Physics", code: "CE201" },
+      { name: "Engineering Chemistry", code: "CE202" },
+      { name: "Engineering Mathematics-II", code: "CE203" },
+      { name: "Environment and Ecology", code: "CE204" },
+      { name: "Engineering Physics Lab", code: "CE205", kind: "lab" },
+    ],
+    3: [
+      { name: "Engineering Mechanics", code: "CE301" },
+      { name: "Surveying and Geomatics", code: "CE302" },
+      { name: "Fluid Mechanics", code: "CE303" },
+      { name: "Maths III (PDE and Numerical Techniques)", code: "CE304" },
+      { name: "Laser System and its Applications", code: "CE305", kind: "elective" },
+      { name: "Building Planning & Drawing Lab", code: "CE306", kind: "lab" },
+    ],
+    4: [
+      { name: "Materials, Testing & Construction Practices", code: "CE401" },
+      { name: "Introduction to Solid Mechanics", code: "CE402" },
+      { name: "Hydraulic Engineering and Mechanics", code: "CE403" },
+      { name: "Maths III (PDE and Numerical Techniques)", code: "CE404" },
+      { name: "Laser System and its Applications", code: "CE405", kind: "elective" },
+      { name: "Material Testing Lab", code: "CE406", kind: "lab" },
+    ],
+    5: [
+      { name: "Geotechnical Engineering", code: "CE501" },
+      { name: "Structural Analysis", code: "CE502" },
+      { name: "Quantity Estimation and Construction Management", code: "CE503" },
+      { name: "Concrete Technology", code: "CE504", kind: "elective" },
+    ],
+    6: [
+      { name: "Design of Concrete Structure", code: "CE601" },
+      { name: "Transportation Engineering", code: "CE602" },
+      { name: "Environmental Engineering", code: "CE603" },
+      { name: "Advanced Structural Analysis", code: "CE604", kind: "elective" },
+    ],
+    7: [
+      { name: "Project Management and Entrepreneurship", code: "CE701" },
+      { name: "Solid Waste Management", code: "CE702", kind: "elective" },
+    ],
+    8: [
+      { name: "Project", code: "CE801", kind: "lab" },
+    ],
+  },
+  "btech-che": {
+    1: [
+      { name: "Engineering Physics", code: "CHE101" },
+      { name: "Engineering Chemistry", code: "CHE102" },
+      { name: "Linear Algebra and Calculus", code: "CHE103" },
+      { name: "Environment & Sustainability", code: "CHE104" },
+      { name: "Engineering Physics Lab", code: "CHE105", kind: "lab" },
+    ],
+    2: [
+      { name: "Engineering Physics", code: "CHE201" },
+      { name: "Engineering Chemistry", code: "CHE202" },
+      { name: "Engineering Mathematics-II", code: "CHE203" },
+      { name: "Environment and Ecology", code: "CHE204" },
+      { name: "Engineering Physics Lab", code: "CHE205", kind: "lab" },
+    ],
+    3: [
+      { name: "Material and Energy Balance", code: "CHE301" },
+      { name: "Chemical Engineering Fluid Mechanics", code: "CHE302" },
+      { name: "Heat Transfer Operations", code: "CHE303" },
+      { name: "Maths-IV (PDE, Probability and Statistics)", code: "CHE304" },
+      { name: "Laser System and its Applications", code: "CHE305", kind: "elective" },
+      { name: "Chemical Engineering Fluid Mechanics Lab", code: "CHE306", kind: "lab" },
+    ],
+    4: [
+      { name: "Mechanical Operations", code: "CHE401" },
+      { name: "Chemical Reaction Engineering-I", code: "CHE402" },
+      { name: "Chemical Engineering Thermodynamics", code: "CHE403" },
+      { name: "Maths-IV (PDE, Probability and Statistics)", code: "CHE404" },
+      { name: "Laser System and its Applications", code: "CHE405", kind: "elective" },
+      { name: "Mechanical Operations Lab", code: "CHE406", kind: "lab" },
+    ],
+    5: [
+      { name: "Mass Transfer-I", code: "CHE501" },
+      { name: "Chemical Reaction Engineering-II", code: "CHE502" },
+      { name: "Process Dynamics and Control", code: "CHE503" },
+      { name: "Numerical Methods for Chemical Engineer", code: "CHE504", kind: "elective" },
+      { name: "Mass Transfer-I Lab", code: "CHE505", kind: "lab" },
+    ],
+    6: [
+      { name: "Mass Transfer-II", code: "CHE601" },
+      { name: "Transport Phenomenon", code: "CHE602" },
+      { name: "Chemical Technology", code: "CHE603" },
+      { name: "Fundamentals of Polymer Engineering", code: "CHE604", kind: "elective" },
+      { name: "Chemical Technology Lab", code: "CHE605", kind: "lab" },
+    ],
+    7: [
+      { name: "Project Management and Entrepreneurship", code: "CHE701" },
+      { name: "Industrial Pollution Abatement and Waste Management", code: "CHE702", kind: "elective" },
+    ],
+    8: [
+      { name: "Project", code: "CHE801", kind: "lab" },
+    ],
+  },
+  "mca": {
+    1: [
+      { name: "Fundamental of Computers & Emerging Technologies", code: "MMCA101" },
+      { name: "Problem Solving Using C", code: "MMCA102" },
+      { name: "Principles of Management & Communication", code: "MMCA103" },
+      { name: "Discrete Mathematics", code: "MMCA104" },
+      { name: "Problem Solving Using C Lab", code: "MMCA105", kind: "lab" },
+    ],
+    2: [
+      { name: "Theory of Automata & Formal Languages", code: "MMCA201" },
+      { name: "Object Oriented Programming", code: "MMCA202" },
+      { name: "Operating Systems", code: "MMCA203" },
+      { name: "Database Management Systems", code: "MMCA204" },
+      { name: "Object Oriented Programming Lab", code: "MMCA205", kind: "lab" },
+    ],
+    3: [
+      { name: "Artificial Intelligence", code: "MMCA301" },
+      { name: "Software Engineering", code: "MMCA302" },
+      { name: "Computer Networks", code: "MMCA303" },
+      { name: "Cryptography & Network Security", code: "MMCA304", kind: "elective" },
+      { name: "Artificial Intelligence Lab", code: "MMCA305", kind: "lab" },
+    ],
+    4: [
+      { name: "Privacy & Security in Online Social Media", code: "MMCA401", kind: "elective" },
+      { name: "Project", code: "MMCA402", kind: "lab" },
+    ],
+  },
+  "mba": {
+    1: [
+      { name: "Management Concepts and Organisational Behaviour", code: "MMBA101" },
+      { name: "Managerial Economics", code: "MMBA102" },
+      { name: "Financial Accounting and Analysis", code: "MMBA103" },
+      { name: "Business Statistics", code: "MMBA104" },
+      { name: "IT Skill Lab-I", code: "MMBA105", kind: "lab" },
+    ],
+    2: [
+      { name: "Business Environment and Ethics", code: "MMBA201" },
+      { name: "Managing People in Organization", code: "MMBA202" },
+      { name: "Business Research Methods", code: "MMBA203" },
+      { name: "Financial Management", code: "MMBA204" },
+    ],
+    3: [
+      { name: "Strategic Management", code: "MMBA301" },
+      { name: "Business Law", code: "MMBA302" },
+      { name: "Universal Human Values & Professional Ethics", code: "MMBA303" },
+      { name: "Consumer Behavior and Marketing Communication", code: "MMBA304", kind: "elective" },
+      { name: "Summer Training Project Report & Viva Voce", code: "MMBA305", kind: "lab" },
+    ],
+    4: [
+      { name: "Innovation and Entrepreneurship", code: "MMBA401" },
+      { name: "Digital Marketing", code: "MMBA402", kind: "elective" },
+    ],
+  },
+  "mtech-structural": {
+    1: [
+      { name: "Structural Dynamics", code: "MSTRU101" },
+      { name: "High Rise Structures", code: "MSTRU102" },
+      { name: "Research Process & Methodology", code: "MSTRU103" },
+      { name: "Pre-Stressed Concrete Design", code: "MSTRU104", kind: "elective" },
+    ],
+    2: [
+      { name: "Finite Element Analysis", code: "MSTRU201" },
+      { name: "Earthquake Resistant Design of Structures", code: "MSTRU202" },
+      { name: "Advanced Steel Design", code: "MSTRU203", kind: "elective" },
+    ],
+    3: [
+      { name: "Green Building Design", code: "MSTRU301", kind: "elective" },
+    ],
+    4: [
+      { name: "Dissertation", code: "MSTRU401", kind: "lab" },
+    ],
+  },
+  "mtech-ai-ds": {
+    1: [
+      { name: "Mathematical Foundation of Data Science", code: "MADS101" },
+      { name: "Advanced Data Structures and Algorithms", code: "MADS102" },
+      { name: "Research Process & Methodology", code: "MADS103" },
+      { name: "Data Warehousing and Mining", code: "MADS104", kind: "elective" },
+      { name: "Data Science Lab", code: "MADS105", kind: "lab" },
+    ],
+    2: [
+      { name: "Artificial Intelligence and Knowledge Discovery", code: "MADS201" },
+      { name: "Advanced Database Management System", code: "MADS202" },
+      { name: "Data Analytics and Visualization", code: "MADS203", kind: "elective" },
+      { name: "Artificial Intelligence and Knowledge Discovery Lab", code: "MADS204", kind: "lab" },
+    ],
+    3: [
+      { name: "Data Analytics for Social Media", code: "MADS301", kind: "elective" },
+      { name: "Dissertation-I", code: "MADS302", kind: "lab" },
+    ],
+    4: [
+      { name: "Dissertation-II", code: "MADS401", kind: "lab" },
+    ],
+  },
+  "mtech-biotech": {
+    1: [
+      { name: "Advanced Bioprocess Engineering", code: "MBIOT101" },
+      { name: "Applied Bioinformatics", code: "MBIOT102" },
+      { name: "Research Process & Methodology", code: "MBIOT103" },
+      { name: "Applied Clinical Research", code: "MBIOT104", kind: "elective" },
+      { name: "Advanced Bioprocess Engineering Lab", code: "MBIOT105", kind: "lab" },
+    ],
+    2: [
+      { name: "Nanobiotechnology & Toxicology", code: "MBIOT201" },
+      { name: "Innovation, Entrepreneurship & IPR", code: "MBIOT202" },
+      { name: "Genetic Engineering", code: "MBIOT203", kind: "elective" },
+    ],
+    3: [
+      { name: "3D Bio-printing: Basic Principles and its Industrial Applications", code: "MBIOT301", kind: "elective" },
+      { name: "Seminar-II", code: "MBIOT302", kind: "lab" },
+    ],
+    4: [
+      { name: "Dissertation", code: "MBIOT401", kind: "lab" },
+    ],
+  },
+  "mtech-environmental": {
+    1: [
+      { name: "Environmental Chemistry and Microbiology", code: "MENVI101" },
+      { name: "Water Treatment & Supply Systems", code: "MENVI102" },
+      { name: "Research Process & Methodology", code: "MENVI103" },
+      { name: "Earth and Environment", code: "MENVI104", kind: "elective" },
+    ],
+    2: [
+      { name: "Waste Water Treatment", code: "MENVI201" },
+      { name: "Air and Noise Pollution & Control", code: "MENVI202" },
+      { name: "Environmental Impact Assessment", code: "MENVI203", kind: "elective" },
+    ],
+    3: [
+      { name: "Air Quality Modeling", code: "MENVI301", kind: "elective" },
+    ],
+    4: [
+      { name: "Dissertation", code: "MENVI401", kind: "lab" },
+    ],
+  },
+  "mtech-mechanical": {
+    1: [
+      { name: "Computer Integrated Manufacturing (CIM)", code: "MMECH101" },
+      { name: "Advanced Thermal Engineering", code: "MMECH102" },
+      { name: "Research Process & Methodology", code: "MMECH103" },
+      { name: "Industrial Automation and Robotics", code: "MMECH104", kind: "elective" },
+      { name: "Computer Integrated Manufacturing (CIM) Lab", code: "MMECH105", kind: "lab" },
+    ],
+    2: [
+      { name: "Computational Fluid Dynamics", code: "MMECH201" },
+      { name: "Advanced Mechanics of Solids", code: "MMECH202" },
+      { name: "Optimization Techniques", code: "MMECH203", kind: "elective" },
+    ],
+    3: [
+      { name: "Composite Materials", code: "MMECH301", kind: "elective" },
+      { name: "Dissertation-I", code: "MMECH302", kind: "lab" },
+    ],
+    4: [
+      { name: "Dissertation", code: "MMECH401", kind: "lab" },
+    ],
+  },
+  "mtech-microelectronics": {
+    1: [
+      { name: "Analog CMOS Circuit Design", code: "MMICR101" },
+      { name: "VLSI Circuit Design", code: "MMICR102" },
+      { name: "Research Process & Methodology", code: "MMICR103" },
+      { name: "Physical Electronics", code: "MMICR104", kind: "elective" },
+      { name: "Analog CMOS Circuit Design Lab", code: "MMICR105", kind: "lab" },
+    ],
+    2: [
+      { name: "VLSI Testing and Verification", code: "MMICR201" },
+      { name: "Designing with ASICs", code: "MMICR202" },
+      { name: "Device Modeling and Circuit Simulation", code: "MMICR203", kind: "elective" },
+    ],
+    3: [
+      { name: "Embedded System for Wireless & Mobile Communication", code: "MMICR301", kind: "elective" },
+      { name: "Seminar", code: "MMICR302", kind: "lab" },
+    ],
+    4: [
+      { name: "Dissertation", code: "MMICR401", kind: "lab" },
+    ],
+  },
+  "mtech-power-energy": {
+    1: [
+      { name: "Advanced Power System Analysis", code: "MPOWE101" },
+      { name: "Solar Energy Conversion System", code: "MPOWE102" },
+      { name: "Research Process & Methodology", code: "MPOWE103" },
+      { name: "Power System Reliability and Planning", code: "MPOWE104", kind: "elective" },
+      { name: "Advanced Power System Simulation Lab", code: "MPOWE105", kind: "lab" },
+    ],
+    2: [
+      { name: "Advanced Power Electronics", code: "MPOWE201" },
+      { name: "Wind Energy Conversion System", code: "MPOWE202" },
+      { name: "Distributed Generation", code: "MPOWE203", kind: "elective" },
+      { name: "Advanced Power Electronics Lab", code: "MPOWE204", kind: "lab" },
+    ],
+    3: [
+      { name: "Modern Power System Protection", code: "MPOWE301", kind: "elective" },
+      { name: "Dissertation-I", code: "MPOWE302", kind: "lab" },
+    ],
+    4: [
+      { name: "Dissertation-II", code: "MPOWE401", kind: "lab" },
+    ],
+  },
+};

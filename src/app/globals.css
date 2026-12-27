@@ -1,0 +1,336 @@
+@import "tailwindcss";
+
+/* Dark: because the device is dark, unless the person chose light, or because they chose dark. */
+@custom-variant night { @media (prefers-color-scheme: dark) { &:not([data-look="light"]) { @slot; } } &[data-look="dark"] { @slot; } }
+
+:root {
+  color-scheme: light dark;
+  --canvas: #ffffff;
+  --paper: #f3f4f8;
+  --wash: #e5e7ef;
+  --line: #dfe2ea;
+  --field: #7d8394;
+  --ink: #101218;
+  --soft: #565c6b;
+  --marker: #101218;
+  --on-marker: #ffffff;
+  --hot: #d9214e;
+  --on-hot: #ffffff;
+  --alert: #bd1a2b;
+  --good: #0c6b41;
+  /* Controls only, such as a chosen day: --tint for text, --tint-fill under white text. */
+  --tint: #0059ba;
+  --tint-fill: #0068d9;
+  --on: #248a3d;
+}
+:root[data-look="light"] { color-scheme: light; }
+:root[data-look="dark"] { color-scheme: dark; }
+:root {
+  @variant night {
+    --canvas: #000000;
+    --paper: #16181e;
+    --wash: #23262e;
+    --line: #2a2e38;
+    --field: #747b8c;
+    --ink: #f4f5f8;
+    --soft: #a7adbb;
+    --marker: #f4f5f8;
+    --on-marker: #101218;
+    --hot: #ff6b8b;
+    --on-hot: #2a0410;
+    --alert: #ff8d93;
+    --good: #6fdba6;
+    --tint: #409cff;
+    --tint-fill: #1470e0;
+    --on: #30b350;
+  }
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-paper: var(--paper);
+  --color-wash: var(--wash);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-marker: var(--marker);
+  --color-on-marker: var(--on-marker);
+  --color-hot: var(--hot);
+  --color-on-hot: var(--on-hot);
+  --color-alert: var(--alert);
+  --color-good: var(--good);
+  --color-tint: var(--tint);
+  --font-weight-bold: 700;
+  --font-sans: var(--font-app), "Noto Sans Devanagari", "Nirmala UI", system-ui, sans-serif;
+  --radius-card: 1.75rem;
+  --radius-inner: 1.125rem;
+  --ease-spring: linear(0, .009, .035 2.1%, .141, .281 6.7%, .723 12.9%, .938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, .991, .977 51%, .974 53.8%, .975 57.1%, .997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+}
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body { background: var(--canvas); color: var(--ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.45; letter-spacing: -.006em; }
+  h1, h2, h3, .display { font-family: var(--font-show), var(--font-sans); text-wrap: balance; }
+  h1 { font-size: 2.5rem; line-height: .98; font-weight: 700; letter-spacing: -.028em; }
+  h2 { font-size: 1.75rem; line-height: 1.05; font-weight: 700; letter-spacing: -.022em; }
+  h3 { font-size: 1.1875rem; line-height: 1.2; font-weight: 650; letter-spacing: -.012em; }
+  p { text-wrap: pretty; }
+  @media (min-width: 900px) { h1 { font-size: 3.75rem; } h2 { font-size: 2.375rem; } }
+  :focus-visible { outline: 3px solid color-mix(in oklab, var(--ink) 80%, transparent); outline-offset: 3px; }
+  button, summary, label[for], select { cursor: pointer; }
+  button, a, summary { touch-action: manipulation; }
+  /* Moving with the Tab key never leaves the focus under the bars. */
+  button, a, summary, input, select, textarea { scroll-margin-block: 5.5rem 7.5rem; }
+  ::selection { background: color-mix(in oklab, var(--hot) 28%, transparent); }
+  * { scrollbar-color: color-mix(in oklab, var(--ink) 25%, transparent) transparent; }
+}
+
+@layer components {
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3rem; padding: .25rem 1.375rem; border-radius: 99rem; background: var(--ink); color: var(--paper); font-weight: 650; letter-spacing: -.01em; text-align: center; transition: scale .35s var(--ease-spring), background-color .2s, opacity .2s; }
+  .btn:hover { background: color-mix(in oklab, var(--ink) 88%, var(--paper)); }
+  .btn:active { scale: .955; transition-duration: .08s; }
+  .btn:disabled { opacity: .5; cursor: progress; }
+  .btn-line { background: color-mix(in oklab, var(--ink) 8%, transparent); color: var(--ink); }
+  .btn-line:hover { background: color-mix(in oklab, var(--ink) 13%, transparent); }
+  .btn-danger { background: color-mix(in oklab, var(--alert) 11%, transparent); color: var(--alert); }
+  .btn-danger:hover { background: color-mix(in oklab, var(--alert) 17%, transparent); }
+  .btn-small { min-height: 2.75rem; padding-inline: 1.125rem; font-size: 1rem; }
+
+  .link { font-weight: 650; text-decoration: underline; text-decoration-color: color-mix(in oklab, currentColor 30%, transparent); text-decoration-thickness: 1.5px; text-underline-offset: .22em; transition: text-decoration-color .2s; }
+  .link:hover { text-decoration-color: currentColor; }
+
+  .label { display: block; font-weight: 650; margin-bottom: .375rem; }
+  .hint { color: var(--soft); font-size: .9375rem; line-height: 1.4; }
+  .input { width: 100%; min-height: 3.25rem; padding: .75rem 1rem; border: 1px solid var(--field); border-radius: 1rem; background: var(--paper); color: var(--ink); transition: border-color .2s, box-shadow .2s; }
+  .input:is(:focus, :focus-within) { outline: 0; border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink), 0 0 0 5px color-mix(in oklab, var(--ink) 12%, transparent); }
+  .input::placeholder { color: var(--soft); opacity: 1; }
+  textarea.input { min-height: 7rem; }
+  @supports (field-sizing: content) { textarea.input { resize: none; } }
+  input[type="checkbox"]:not(.sr-only) { appearance: none; display: grid; place-content: center; border: 1.5px solid var(--field); border-radius: .5rem; background: var(--paper); transition: background-color .15s, scale .35s var(--ease-spring); }
+  input[type="checkbox"]:not(.sr-only):checked { background: var(--ink); border-color: var(--ink); }
+  input[type="checkbox"]:not(.sr-only):active { scale: .88; }
+  input[type="checkbox"]:not(.sr-only)::before { content: ""; width: .8rem; height: .8rem; background: var(--paper); clip-path: polygon(12% 48%, 0 62%, 38% 96%, 100% 18%, 86% 6%, 37% 70%); scale: 0; transition: scale .35s var(--ease-spring); }
+  input[type="checkbox"]:not(.sr-only):checked::before { scale: 1; }
+  @media (forced-colors: active) { input[type="checkbox"]:not(.sr-only) { appearance: auto; } }
+
+  select.input { appearance: none; padding-right: 2.5rem; background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%238a90a0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E") no-repeat right .875rem center; }
+  /* Short answers of a form as rows on one card: the question on the left, the answer on the right. */
+  .fields { background: var(--paper); border-radius: var(--radius-card); corner-shape: squircle; }
+  :is(.card, .rows) .fields { background: var(--canvas); }
+  .fields > div { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: .75rem; min-height: 3.875rem; padding: .5rem .5625rem .5rem 1.125rem; }
+  .fields > div + div::before { content: ""; position: absolute; top: 0; right: 0; left: 1.125rem; height: 1px; background: var(--line); }
+  .fields > div > .label { margin: 0; font-weight: 400; }
+  .fields .hint { margin: 0; }
+  /* A note stands under its question, and the answer in the middle beside both. */
+  .fields > div > .hint { grid-column: 1; margin-top: .0625rem; font-size: .875rem; line-height: 1.3; }
+  .fields > div:has(.steps, .face):has(> .hint) > .label { align-self: end; }
+  .fields > div:has(.steps):has(> .hint) > .label + div { grid-column: 2; grid-row: 1 / span 2; }
+  .fields > div:has(> .pill) > .hint { grid-column: 1 / -1; }
+  .fields .input { min-height: 2.75rem; padding-block: .5rem; border-color: transparent; background: var(--fill); }
+  .fields .input:focus { border-color: var(--ink); }
+  .fields > div > .relative { width: 8.75rem; }
+  .fields .count { width: 3.25rem; padding-inline: .25rem; background: none; text-align: right; font-variant-numeric: tabular-nums; }
+  .fields select.input { max-width: 13rem; padding: .5rem 1.75rem .5rem .75rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='20' fill='none' stroke='%238a90a0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 7.5 3.5-3.5 3.5 3.5M4.5 12.5l3.5 3.5 3.5-3.5'/%3E%3C/svg%3E") no-repeat right .375rem center; color: var(--soft); text-align: right; }
+
+  /* The fill of a small control, the same on every surface. */
+  :root { --fill: color-mix(in oklab, var(--ink) 9%, transparent); }
+  /* A date or a time: a pill as wide as its words. The browser's own box lies under it for typing and for pages without JavaScript. */
+  .pill { position: relative; }
+  .pill > .input { width: 10rem; }
+  .pill[data-face] > .input { position: absolute; inset: 0; width: 100%; min-height: 0; padding: 0; opacity: 0; pointer-events: none; }
+  .face { position: relative; display: block; padding: .3125rem .75rem; border-radius: 99rem; background: var(--fill); font-variant-numeric: tabular-nums; line-height: 1.5rem; white-space: nowrap; cursor: pointer; transition: background-color .2s, color .2s; }
+  .face::after { content: ""; position: absolute; inset: -.375rem -.25rem; }
+  .face:is([data-open], [data-empty]) { color: var(--tint); }
+  .face:active { background: color-mix(in oklab, var(--ink) 16%, transparent); }
+  .pill:has(> .input:focus-visible) > .face { outline: 3px solid color-mix(in oklab, var(--ink) 80%, transparent); outline-offset: 2px; }
+  /* Less and more. */
+  .steps { display: flex; border-radius: 99rem; background: var(--fill); }
+  .steps > button { position: relative; display: grid; place-items: center; width: 2.875rem; height: 2.125rem; border-radius: 99rem; transition: background-color .15s; }
+  .steps > button::after { content: ""; position: absolute; inset: -.375rem 0; }
+  .steps > button + button::before { content: ""; position: absolute; left: 0; inset-block: .5rem; width: 1px; background: color-mix(in oklab, var(--ink) 22%, transparent); }
+  .steps > button:active:not([aria-disabled]) { background: color-mix(in oklab, var(--ink) 14%, transparent); }
+  .steps > [aria-disabled] { cursor: default; }
+  .steps > [aria-disabled] > svg { opacity: .35; }
+  /* On or off. */
+  input.switch.switch { display: block; flex: none; width: 3.25rem; height: 1.9375rem; padding: .125rem; border: 0; border-radius: 99rem; background: color-mix(in oklab, var(--ink) 38%, var(--paper)); transition: background-color .25s; scale: 1; }
+  input.switch.switch::before { content: ""; display: block; width: 1.6875rem; height: 1.6875rem; border-radius: 99rem; background: #fff; box-shadow: 0 2px 6px rgb(0 0 0 / .22); clip-path: none; scale: 1; transition: translate .35s var(--ease-out), width .2s; }
+  input.switch.switch:checked { background: var(--on); }
+  input.switch.switch:checked::before { translate: 1.3125rem 0; }
+  input.switch.switch:active::before { width: 1.9375rem; }
+  input.switch.switch:checked:active::before { translate: 1.0625rem 0; }
+
+  /* Number boxes: no tiny arrows from the browser. `stepper` on a Field gives real buttons. */
+  input[type="number"] { appearance: textfield; }
+  input[type="number"]::-webkit-inner-spin-button { appearance: none; margin: 0; }
+  /* The open list has the app's look: under its box, or as a sheet from the bottom on a phone. An iPhone keeps its own. */
+  @supports (appearance: base-select) {
+    select.input, select.input::picker(select) { appearance: base-select; }
+    select.input { align-items: center; }
+    select.input::picker-icon { display: none; }
+    select.input::picker(select) { margin-block: .375rem; max-height: 24rem; padding: .375rem; border: 0; border-radius: 1.25rem; background: light-dark(#fff, #23262e); color: var(--ink); box-shadow: 0 0 0 .5px color-mix(in oklab, var(--ink) 16%, transparent), 0 18px 48px -8px rgb(10 14 30 / .32); }
+    select.input option { min-height: 2.75rem; padding: .5rem .875rem; border-radius: .9rem; }
+    select.input option:is(:hover, :focus-visible) { background: color-mix(in oklab, var(--ink) 8%, transparent); outline: 0; }
+    select.input option:checked { font-weight: 650; }
+    select.input option:disabled { display: none; }
+    select.input option::checkmark { order: 1; margin-left: auto; }
+    select.input optgroup { padding-top: .5rem; color: var(--soft); font-size: .875rem; font-weight: 600; }
+    select.input optgroup option { color: var(--ink); font-size: 1.0625rem; font-weight: 400; }
+    @media (max-width: 639.98px) {
+      select.input::picker(select) { position: fixed; position-area: none; inset: auto .75rem max(.75rem, env(safe-area-inset-bottom)); width: auto; margin: 0; max-height: min(28rem, 70dvh); padding: .625rem; border-radius: 2rem; corner-shape: squircle; background: light-dark(#fff, #1c1f26); box-shadow: 0 0 0 100vmax rgb(6 8 16 / .5); overscroll-behavior: contain; }
+      select.input option { min-height: 3.125rem; padding-block: .75rem; line-height: 1.3; white-space: normal; }
+    }
+  }
+
+  /* "Are you sure?" From the bottom on a phone, in the middle on a wide screen. */
+  .ask { position: fixed; inset: auto 0 max(.75rem, env(safe-area-inset-bottom)); width: calc(100% - 1.5rem); max-width: 26rem; max-height: calc(100dvh - 2rem); margin: 0 auto; border-radius: 2rem; corner-shape: squircle; background: light-dark(#fff, #1c1f26); color: var(--ink); box-shadow: 0 24px 64px -12px rgb(10 14 30 / .45); translate: 0 calc(100% + 2rem); transition: translate .45s var(--ease-out), opacity .25s, display .45s allow-discrete, overlay .45s allow-discrete; }
+  .ask[open] { translate: 0 0; }
+  .ask::backdrop { background: rgb(6 8 16 / .5); opacity: 0; transition: opacity .3s, display .3s allow-discrete, overlay .3s allow-discrete; }
+  .ask[open]::backdrop { opacity: 1; }
+  @starting-style { .ask[open] { translate: 0 calc(100% + 2rem); } .ask[open]::backdrop { opacity: 0; } }
+  @media (min-width: 640px) {
+    .ask { inset: 0; margin: auto; height: fit-content; translate: 0 1rem; opacity: 0; }
+    .ask[open] { opacity: 1; }
+    @starting-style { .ask[open] { translate: 0 1rem; opacity: 0; } }
+  }
+
+  /* Date and time: a small card at its pill, also on a phone. Older browsers show it as the sheet above. */
+  .when { max-width: 22rem; outline: 0; }
+  @supports (position-area: bottom) {
+    .when, .when.when { inset: auto; width: min(20.5rem, calc(100vw - 1rem)); max-width: none; margin: .5rem 0; position-area: bottom span-left; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline, --middle; height: fit-content; border-radius: 1.75rem; transform-origin: 80% 0; translate: 0 0; scale: .86; opacity: 0;
+      background: light-dark(rgb(255 255 255 / .86), rgb(40 42 48 / .84)); backdrop-filter: blur(28px) saturate(1.8); box-shadow: 0 0 0 .5px color-mix(in oklab, var(--ink) 14%, transparent), 0 16px 56px rgb(0 0 0 / .28);
+      transition: scale .32s var(--ease-out), opacity .2s, display .32s allow-discrete, overlay .32s allow-discrete; }
+    .when.when:has(.wheels) { width: min(17.5rem, calc(100vw - 1rem)); }
+    .when.when[open] { scale: 1; opacity: 1; }
+    .when::backdrop, .when[open]::backdrop { background: none; opacity: 0; }
+    @starting-style { .when.when[open] { scale: .86; opacity: 0; } }
+    @media (prefers-reduced-transparency: reduce) { .when.when { background: light-dark(#fff, #282a30); backdrop-filter: none; } }
+  }
+  /* Wheels: five rows high, the middle one is chosen. The rows bend away like a drum. */
+  .wheels { position: relative; display: grid; justify-content: center; isolation: isolate; }
+  .wheels::before { content: ""; position: absolute; z-index: -1; inset: 5.3125rem 0; border-radius: .75rem; background: var(--fill); }
+  .wheel { height: 12.75rem; padding-block: 5.3125rem; overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y mandatory; scrollbar-width: none; border-radius: .75rem; cursor: grab; user-select: none; mask-image: linear-gradient(transparent, #000 42%, #000 58%, transparent); }
+  .wheel:active { cursor: grabbing; }
+  .wheel:focus-visible { outline: 0; }
+  .wheel:focus-visible > [data-on] { outline: 2px solid var(--tint); outline-offset: -2px; border-radius: .75rem; }
+  .wheel > span { display: grid; place-items: center; height: 2.125rem; scroll-snap-align: center; font-size: 1.375rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .wheel > [data-off] { opacity: .32; }
+
+  /* What is missing, right under the box it is about. */
+  .wrong { position: absolute; z-index: 10; max-width: 18rem; padding: .625rem 1rem; border-radius: 1rem; background: var(--alert); color: var(--canvas); font-weight: 650; box-shadow: 0 12px 28px -8px rgb(10 14 30 / .4); animation: rise .35s var(--ease-out); pointer-events: none; }
+  .wrong::before { content: ""; position: absolute; top: -.375rem; left: 1.25rem; width: .875rem; height: .875rem; border-radius: .2rem; background: inherit; rotate: 45deg; }
+
+  /* A choice you tap: radio buttons and filter chips. */
+  .chip { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .25rem 1.125rem; border-radius: 99rem; background: var(--paper); font-weight: 600; white-space: nowrap; cursor: pointer; transition: scale .35s var(--ease-spring), background-color .2s, color .2s; }
+  .chip:active { scale: .955; }
+  .chip:is([aria-current], :has(:checked), [aria-pressed="true"]) { background: var(--marker) !important; color: var(--on-marker); } /* !important: a chosen chip stays readable when a page gives chips another background */
+  .chip:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+  .tag { display: inline-flex; align-items: center; min-height: 1.625rem; padding: 0 .625rem; border-radius: 99rem; background: var(--wash); font-size: .875rem; font-weight: 650; white-space: nowrap; }
+  .tag-marker { background: var(--marker); color: var(--on-marker); }
+  .tag-hot { background: var(--hot); color: var(--on-hot); }
+  .tag-alert { background: color-mix(in oklab, var(--alert) 12%, transparent); color: var(--alert); }
+  .tag-good { background: color-mix(in oklab, var(--good) 13%, transparent); color: var(--good); }
+
+  /* A group of rows on one surface. */
+  .rows { background: var(--paper); border-radius: var(--radius-card); corner-shape: squircle; overflow: hidden; }
+  .rows > * { position: relative; padding: .875rem 1.125rem; transition: background-color .3s; }
+  /* The line starts where the text starts and runs to the edge. */
+  .rows > * + *::before { content: ""; position: absolute; top: 0; right: 0; left: 1.125rem; height: 1px; background: var(--line); }
+  .rows > :has(> :is(a, summary, form > button, details > summary):active) { background: color-mix(in oklab, var(--ink) 6%, transparent); transition-duration: 0s; }
+
+  /* Two to four views of the same list, as one switch. */
+  .segments { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: .1875rem; border-radius: 99rem; background: color-mix(in oklab, var(--ink) 7%, transparent); }
+  .segments > * { display: grid; place-items: center; min-height: 2.75rem; padding-inline: .5rem; border-radius: 99rem; font-size: .9375rem; font-weight: 600; text-align: center; white-space: nowrap; transition: background-color .2s; }
+  .segments > [aria-current] { background: light-dark(#fff, #3a3e49); box-shadow: 0 1px 2px rgb(10 14 30 / .08), 0 4px 12px -2px rgb(10 14 30 / .12); }
+
+  /* The white pill slides to the view you pick. Browsers without anchors keep the plain one above. */
+  @supports (anchor-scope: --picked) {
+    .segments { position: relative; isolation: isolate; anchor-scope: --picked; }
+    .segments > [aria-current] { anchor-name: --picked; background: none; box-shadow: none; }
+    .segments:has(> [aria-current])::before { content: ""; position: absolute; z-index: -1; position-anchor: --picked; inset: anchor(top) anchor(right) anchor(bottom) anchor(left); border-radius: 99rem; background: light-dark(#fff, #3a3e49); box-shadow: 0 1px 2px rgb(10 14 30 / .08), 0 4px 12px -2px rgb(10 14 30 / .12); transition: inset .4s var(--ease-out); }
+  }
+
+  /* A split-flap letter: first the old top half falls, then the new bottom half lands. */
+  .flap-top { transform-origin: 50% 50%; transform: perspective(20rem) rotateX(-90deg); animation: flap-fall .22s var(--wait) ease-in backwards; }
+  .flap-bottom { transform-origin: 50% 50%; animation: flap-land .3s calc(var(--wait) + .22s) var(--ease-out) backwards; }
+  /* One digit of a rolling count: a strip from 0 to 9 behind a window one digit high. */
+  .roll { display: inline-block; width: 1ch; height: 1lh; overflow: clip; }
+  .roll > span { display: block; transition: translate .9s var(--ease-out); }
+  .roll > span::before { content: "0\a 1\a 2\a 3\a 4\a 5\a 6\a 7\a 8\a 9"; display: block; white-space: pre; text-align: center; }
+
+  .sculpture { user-select: none; -webkit-user-drag: none; filter: drop-shadow(0 1.25rem 1.5rem rgb(0 0 0 / .24)); }
+  .sculpture-small { filter: drop-shadow(0 .25rem .375rem rgb(0 0 0 / .16)); }
+  .tile { position: relative; display: block; overflow: hidden; border-radius: var(--radius-card); corner-shape: squircle; isolation: isolate; transition: scale .5s var(--ease-spring); }
+  .tile:active { scale: .97; transition-duration: .12s; }
+  .tile .sculpture { transition: scale .7s var(--ease-spring), rotate .7s var(--ease-spring); }
+  @media (hover: hover) { .tile:hover .sculpture { scale: 1.07; rotate: -4deg; } }
+
+  .scroller { position: relative; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
+  /* Runs to both edges of a wide screen, while the first item still lines up with the page. */
+  .scroller-full { --edge: max(var(--gutter), calc(50vw - 38rem + var(--gutter))); margin-inline: calc(50% - 50vw); padding-inline: var(--edge); scroll-padding-inline: var(--edge); }
+  .scroller > * { flex-shrink: 0; scroll-snap-align: start; }
+}
+
+@utility card { background: var(--paper); border-radius: var(--radius-card); corner-shape: squircle; }
+@utility gutter {
+  --gutter: 1.125rem; margin-inline: auto; width: 100%; max-width: 76rem; padding-inline: var(--gutter);
+  @media (min-width: 640px) { --gutter: 2rem; }
+}
+@utility glass {
+  background: color-mix(in oklab, var(--paper) 76%, transparent); -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8);
+  box-shadow: inset 0 0 0 .5px color-mix(in oklab, var(--ink) 12%, transparent), 0 12px 36px -8px rgb(10 14 30 / .22);
+  @media (prefers-reduced-transparency: reduce) { background: var(--paper); backdrop-filter: none; }
+}
+
+/* On a phone the main pages start beside the buttons of the top bar, so their big title keeps clear of them. */
+@media (max-width: 767.98px) {
+  main[data-root] h1 { max-width: calc(100vw - 12rem); font-size: min(2.5rem, calc((100vw - 12rem) / 4.4)); }
+  main[data-root]:has(.account-bar) { padding-top: 4rem; }
+}
+
+/* A missing club or fest opens at an address whose page normally starts under the top bar. */
+main[data-deep]:has([data-band]) { padding-top: 4rem; }
+@media (min-width: 768px) { main[data-deep]:has([data-band]) { padding-top: 5.5rem; } }
+
+/* A club's sculpture travels from its tile to the club page. */
+::view-transition-group(.morph) { animation-duration: .55s; animation-timing-function: var(--ease-out); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; }
+
+@keyframes rise { from { opacity: 0; translate: 0 1.5rem; scale: .9; filter: blur(8px); } }
+@keyframes bob { 50% { translate: 0 -.75rem; rotate: 3deg; } }
+@keyframes bloom { from { clip-path: circle(0 at 50% 82%); } to { clip-path: circle(150% at 50% 82%); } }
+@keyframes tick { from { stroke-dashoffset: 1; } }
+@keyframes flap-fall { from { transform: perspective(20rem) rotateX(0deg); } }
+@keyframes flap-land { from { transform: perspective(20rem) rotateX(90deg); } to { transform: perspective(20rem) rotateX(0deg); } }
+/* A pass slides out from under its coloured top, like a ticket from a machine. */
+@keyframes print { from { translate: 0 -100%; clip-path: inset(100% -2rem -2rem); } to { translate: 0 0; clip-path: inset(0 -2rem -2rem); } }
+@keyframes turn-in { from { rotate: -14deg; scale: .86; } to { rotate: 0deg; scale: 1; } }
+
+/* On a small screen with no room above or below its pill, the card goes to the middle. */
+@position-try --middle { position-area: none; inset: .5rem; margin: auto; width: min(20.5rem, 100% - 1rem); }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .wheel > span { animation: drum linear both; animation-timeline: view(); }
+    @keyframes drum { from { transform: perspective(20rem) rotateX(-72deg) scale(.9); } 50% { transform: none; } to { transform: perspective(20rem) rotateX(72deg) scale(.9); } }
+  }
+}
+/* Sculptures in a sideways list turn as they come into view. */
+@supports (animation-timeline: view(inline)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroller .sculpture-swing { animation: swing linear both; animation-timeline: view(inline); }
+    @keyframes swing { from { rotate: 16deg; translate: 22% 0; } to { rotate: -16deg; translate: -22% 0; } }
+    /* The poster itself faces you in the middle and turns away at the edges. */
+    .scroller .tile-turn { animation: poster linear both; animation-timeline: view(inline); }
+    @keyframes poster { from { transform: perspective(60rem) rotateY(-38deg) scale(.86); } 38%, 62% { transform: perspective(60rem) rotateY(0deg) scale(1); } to { transform: perspective(60rem) rotateY(38deg) scale(.86); } }
+    /* The sculptures around the welcome headline fly apart as the page scrolls. */
+    .fly { animation: fly linear both; animation-timeline: scroll(root); animation-range: 0 90svh; }
+    @keyframes fly { to { translate: var(--away); scale: 1.35; rotate: 24deg; } }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
