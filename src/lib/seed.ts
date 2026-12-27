@@ -8,7 +8,7 @@ import { sampleHostels } from "./samples/hostels";
 import { samplePlans } from "./samples/plans";
 import { sampleCampus } from "./samples/campus";
 import { sampleStudy } from "./samples/study";
-import { addDays, todayIST } from "./format";
+import { addDays, longDate, todayIST } from "./format";
 import type { Insert } from "./samples/insert";
 
 // Made-up people only. Clubs come from club-facts.ts.
@@ -68,10 +68,12 @@ export function seed(db: DatabaseSync) {
 
   ins("insert into follows (user_id, club_id) values (6, ?), (7, ?)", sargam, robotics);
 
+  const today = todayIST();
+  const day = (n: number) => addDays(today, n);
   const audition = (club: number, kit: string, title: string, about: string, roles: string[], closes: number, by: number) => {
     const t = TEMPLATES.find(t => t.id === kit)!;
     ins("insert into auditions (club_id, title, about, prepare, roles, form, rounds, criteria, closes_on, results_on, created_by) values (?,?,?,?,?,?,?,?,?,?,?)", club, title, about, t.prepare, JSON.stringify(roles),
-      JSON.stringify(t.form.map((q, i) => complete(q, `q${i}`))), JSON.stringify(t.rounds), JSON.stringify(t.criteria), addDays(todayIST(), closes), addDays(todayIST(), closes + 14), by);
+      JSON.stringify(t.form.map((q, i) => complete(q, `q${i}`))), JSON.stringify(t.rounds), JSON.stringify(t.criteria), day(closes), day(closes + 14), by);
   };
   audition(sargam, "music", "[Sample] Auditions for the music team", "Sing or play an instrument? Come and show us. Beginners are welcome.", ["Vocals", "Guitar", "Keyboard", "Percussion"], 17, 5);
   audition(robotics, "build", "[Sample] Recruitment for first years", "We build line followers, arms and drones. You will learn on the job.", ["Electronics", "Programming", "Mechanical design"], 22, 4);
@@ -80,15 +82,15 @@ export function seed(db: DatabaseSync) {
 
   ins(`insert into events (club_id, title, about, starts_at, ends_at, venue, status, created_by, decided_by) values (?,?,?,?,?,?,?,?,?)`,
     sargam, "[Sample] Winter open mic", "Anyone can sign up for a five-minute slot.",
-    "2026-12-28T17:30", "2026-12-28T19:30", "[Venue to confirm]", "approved", 5, 1);
+    `${day(1)}T17:30`, `${day(1)}T19:30`, "[Venue to confirm]", "approved", 5, 1);
   ins(`insert into events (club_id, title, about, starts_at, ends_at, venue, status, created_by) values (?,?,?,?,?,?,?,?)`,
     robotics, "[Sample] Line follower workshop", "Bring a laptop. Kits are provided.",
-    "2027-01-09T14:00", "2027-01-09T17:00", "[Venue to confirm]", "pending", 4);
+    `${day(13)}T14:00`, `${day(13)}T17:00`, "[Venue to confirm]", "pending", 4);
 
   ins(`insert into notices (club_id, title, body, audience, urgent, created_by) values (null,?,?,?,?,1)`,
     "[Sample] UTSAV volunteer meeting", "All volunteers, please meet the council on Monday. Bring your college ID.", "everyone", 0);
   ins(`insert into notices (club_id, title, body, audience, urgent, created_by) values (null,?,?,?,?,1)`,
-    "[Sample] First years: fill the club interest form", "Tell us which clubs you want to hear from before 5 January 2027.", "year1", 1);
+    "[Sample] First years: fill the club interest form", `Tell us which clubs you want to hear from before ${longDate(day(9))}.`, "year1", 1);
   ins(`insert into notices (club_id, title, body, audience, urgent, created_by) values (?,?,?,?,?,5)`,
     sargam, "[Sample] Practice moved to Thursday", "Members only: practice this week is on Thursday at 5 pm.", "members", 0);
 
@@ -123,8 +125,8 @@ export function seed(db: DatabaseSync) {
     const { lastInsertRowid: t } = ins("insert into teams (title, about, kind, places, closes_on, created_by, channel_id) values (?,?,?,?,?,?,?)", title, text, kind, places, closes, by, Number(c));
     ins("insert into team_members (team_id, user_id, status) values (?, ?, 'in')", Number(t), by);
   };
-  team(6, "[Sample] Two people for a hackathon", "We have an idea for a bus timing app. Looking for one person who can design screens and one who knows databases.", "Hackathon", 2, "2027-01-20");
-  team(7, "[Sample] Morning cricket, need a bowler", "We play near the hostels before classes. Any year can join.", "Sports", 4, "2027-01-31");
+  team(6, "[Sample] Two people for a hackathon", "We have an idea for a bus timing app. Looking for one person who can design screens and one who knows databases.", "Hackathon", 2, day(24));
+  team(7, "[Sample] Morning cricket, need a bowler", "We play near the hostels before classes. Any year can join.", "Sports", 4, day(35));
 
   ins("insert into posts (club_id, author_id, body) values (?, 4, ?)", robotics, "[Sample] Our lab is open every Thursday after classes. Come and see the line follower run.");
   ins("insert into posts (club_id, author_id, body) values (?, 5, ?)", sargam, "[Sample] Thank you to everyone who came to the practice session.");
