@@ -2,8 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   devIndicators: false,
+  // Without this and `agentUpgrade` below, Next.js writes an AGENTS.md file into the project.
+  agentRules: false,
   // Question papers can be 10 MB. The rest is room for the other form fields.
-  experimental: { serverActions: { bodySizeLimit: "11mb" } },
+  experimental: { serverActions: { bodySizeLimit: "11mb" }, agentUpgrade: false },
   async headers() {
     return [{ source: "/:path*", headers: [
       { key: "X-Content-Type-Options", value: "nosniff" },
