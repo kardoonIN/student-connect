@@ -1,3 +1,5 @@
+import { COLLEGE } from "@/college/college";
+
 // All dates are shown like "26 February 2027" and all times in IST.
 const IST = "Asia/Kolkata";
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -20,8 +22,21 @@ export const inDays = (day: string, today = todayIST()) => {
 /** When something was posted: "Yesterday" for the last week, after that the date. */
 export const postedOn = (day: string, today = todayIST()) => { const n = daysTo(day, today); return n <= 0 && n > -7 ? inDays(day, today) : longDate(day); };
 
-/** When this college session began. Classes move up in July. */
-export const sessionStart = (today = todayIST()) => `${Number(today.slice(0, 4)) - (today.slice(5, 7) < "07" ? 1 : 0)}-07-01`;
+/** College calendar boundaries are local dates, just like todayIST(). */
+export const startMonth = COLLEGE.academicStartMonth;
+if (!Number.isInteger(startMonth) || startMonth < 1 || startMonth > 12) {
+  throw new Error("COLLEGE.academicStartMonth must be an integer from 1 to 12.");
+}
+export const yearBoundary = "1 " + new Intl.DateTimeFormat("en-GB", { month: "long", timeZone: "UTC" })
+  .format(Date.UTC(2000, startMonth - 1, 1));
+export const sessionStart = (today = todayIST()) => {
+  const year = Number(today.slice(0, 4)) - (Number(today.slice(5, 7)) < startMonth ? 1 : 0);
+  return `${year}-${pad(startMonth)}-01`;
+};
+/** SQLite timestamps are UTC. Midnight IST is 18:30 UTC on the previous date. */
+export const sessionStartUTC = (today = todayIST()) => addDays(sessionStart(today), -1) + " 18:30:00";
+export const currentSemester = (year: number, today = todayIST()) =>
+  year * 2 - ((Number(today.slice(5, 7)) - startMonth + 12) % 12 < 6 ? 1 : 0);
 
 const asUTC = (day: string) => new Date(day.slice(0, 10) + "T00:00:00Z");
 /** "2027-02-26" or "2027-02-26T17:30" -> "26 February 2027" */

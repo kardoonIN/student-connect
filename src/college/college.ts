@@ -2,6 +2,8 @@
 // This file is also sent to the browser, so never put a secret in it.
 export const COLLEGE = {
   name: "Sample College",
+  /** First month of the academic year, 1 (January) to 12 (December). Each semester lasts six months. */
+  academicStartMonth: 7,
   /** Journeys start and end here. */
   city: "Nagpur",
   /** The part after @ in the college's own addresses. Only students with such an address can sign up. */

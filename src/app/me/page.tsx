@@ -15,7 +15,7 @@ import { dayMonth } from "@/lib/birthdays";
 import { circlePeople } from "@/lib/circle";
 import { getDb } from "@/lib/db";
 import { devices } from "@/lib/devices";
-import { clock, plural, postedOn, utcToIST, whoLine, yearName } from "@/lib/format";
+import { clock, plural, postedOn, utcToIST, whoLine, yearBoundary, yearName } from "@/lib/format";
 import { LOOKS, lookNow } from "@/lib/look";
 import { INTERESTS, STAGES } from "@/lib/options";
 import { activeRoles, blockedPeople, branchLocked, canMoveUp, followedClubs, myApplications, myCorrection, postOf, type MyApplication } from "@/lib/people";
@@ -73,7 +73,7 @@ export default async function Me() {
               <Field label="I can help others with (optional)" name="can_help" defaultValue={user.can_help} maxLength={200} hint="Juniors can find you by this. For example: GATE preparation, first Arduino project, CV checks." />
               <Area label="About you" name="bio" defaultValue={user.bio} maxLength={300} hint="Up to 300 characters. Do not write your phone number or room number here." />
               {user.kind === "student" && (
-                <Choice label="Year" name="year" defaultValue={user.year ?? ""} required hint="This decides which year's chat and notices you see. You can move up one year after 1 July.">
+                <Choice label="Year" name="year" defaultValue={user.year ?? ""} required hint={`This decides which year's chat and notices you see. You can move up one year from ${yearBoundary}.`}>
                   {[1, 2, 3, 4].filter(y => !locked || y === user.year || (y === user.year! + 1 && canMoveUp(db, v))).map(y => <option key={y} value={y}>{yearName(y)}</option>)}
                 </Choice>
               )}

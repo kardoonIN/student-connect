@@ -3,7 +3,7 @@ import { allow, parse, UserError } from "./act";
 import { visibleSql } from "./audience";
 import { ACTIVE } from "./chat";
 import { all, audit, one, run, type ClassItem, type DB } from "./db";
-import { addDays, clock, longDate, todayIST } from "./format";
+import { addDays, clock, currentSemester, longDate, todayIST } from "./format";
 import { PROGRAMMES } from "./options";
 import type { Person } from "./people";
 import { inClass, isClassRep, isVerified, type Viewer } from "./permissions";
@@ -33,8 +33,7 @@ export function classDesk(db: DB, v: Viewer) {
 /** Subjects of the class's two semesters, as ready answers for the form. */
 export const classSubjects = (v: Viewer): string[] => {
   const list = SUBJECTS[PROGRAMMES.find(p => p.short === v.user.branch)?.id ?? ""] ?? {}, y = v.user.year ?? 0;
-  // The odd semester runs from July to December, the even one from January to June.
-  return (list[todayIST().slice(5, 7) >= "07" ? y * 2 - 1 : y * 2] ?? []).filter(s => s.kind !== "elective").map(s => s.name);
+  return (list[currentSemester(y)] ?? []).filter(s => s.kind !== "elective").map(s => s.name);
 };
 
 const tellClass = (db: DB, v: Viewer, i: Pick<ClassItem, "branch" | "year">, text: string) =>

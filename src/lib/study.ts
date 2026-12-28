@@ -4,7 +4,7 @@ import type { SQLInputValue } from "node:sqlite";
 import { z } from "zod";
 import { allow, parse } from "./act";
 import { all, audit, DATA_DIR, notify, one, run, type DB, type Paper } from "./db";
-import { todayIST } from "./format";
+import { currentSemester, todayIST } from "./format";
 import { BRANCHES, EXAM_TYPES, PROGRAMMES, yearsOf } from "./options";
 import { canOpenPaper, canUploadPaper, isHead, isVerified, type Viewer } from "./permissions";
 import { SUBJECTS, type Subject } from "../college/subjects";
@@ -23,9 +23,9 @@ const same = (a: string | undefined, b: string) => a?.toLowerCase() === b.toLowe
 export const subjectsFor = (branch?: string, semester?: number): Subject[] => SUBJECTS[PROGRAMMES.find(p => p.short === branch)?.id ?? ""]?.[semester ?? 0] ?? [];
 /** "ICS301" becomes "Data Structures", so people can search by the code. */
 const nameOfCode = (q: string) => Object.values(SUBJECTS).flatMap(s => Object.values(s)).flat().find(s => same(s?.code, q))?.name;
-/** The semester a student is in now. shortcut: odd semesters from July to December, even ones from January to June, change it when the college shares its calendar. */
+/** The semester a student is in now. */
 export const semesterNow = (v: Viewer | null, today = todayIST()) =>
-  v?.user.kind === "student" && v.user.year ? v.user.year * 2 - (Number(today.slice(5, 7)) >= 7 ? 1 : 0) : undefined;
+  v?.user.kind === "student" && v.user.year ? currentSemester(v.user.year, today) : undefined;
 const thisYear = () => Number(todayIST().slice(0, 4));
 
 // Values in the URL that make no sense are ignored, so an old link still shows papers.

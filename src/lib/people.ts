@@ -4,7 +4,7 @@ import { allow, parse, UserError } from "./act";
 import { AUDIENCES, connectedSql, detailSql, notBlockedSql, PRIVATE_DETAILS, privacyOf, visibleSql, type Audience, type Detail } from "./audience";
 import { ACTIVE } from "./chat";
 import { all, audit, DELETED, notify, one, run, type Application, type Channel, type DB, type Talk, type User } from "./db";
-import { todayIST } from "./format";
+import { sessionStartUTC, todayIST, yearBoundary } from "./format";
 import { ALUMNI_BRANCHES, BRANCHES, INTERESTS, yearsOf } from "./options";
 import { placeName } from "./places";
 import { canUseChannel, canVerifyPeople, isCouncil, isVerified, type Viewer } from "./permissions";
@@ -202,8 +202,7 @@ const Profile = z.object({
 
 /** A confirmed student moves up one year, once in each academic year. Anything else goes to the council, because the year opens chats and auditions. */
 export function canMoveUp(db: DB, v: Viewer, today = todayIST()): boolean {
-  // shortcut: every academic year starts on 1 July, change it when the college shares its calendar.
-  const start = `${Number(today.slice(0, 4)) - (today.slice(5) >= "07-01" ? 0 : 1)}-07-01`, u = v.user;
+  const start = sessionStartUTC(today), u = v.user;
   return u.kind === "student" && !!u.year && u.year < yearsOf(u.branch) && u.created_at < start
     && !one(db, "select 1 from audit_log where target = ? and action in ('Changed own year', 'Corrected branch or year', 'Confirmed account') and created_at >= ?", `user ${u.id}`, start);
 }
@@ -220,7 +219,7 @@ export function updateProfile(db: DB, v: Viewer, form: FormData): string {
   if (year && year > yearsOf(d.branch)) throw new UserError(`${d.branch} is a 2-year course. Choose first or second year.`);
   // Keeps seniors out of the junior years' chats, which matters most for first years.
   if (year && year < (v.user.year ?? 0)) throw new UserError("You can only move up a year. If your year is wrong, ask the student council.");
-  if (branchLocked(v) && year !== v.user.year && !(year === v.user.year! + 1 && canMoveUp(db, v))) throw new UserError("You can move up one year, once after 1 July. If your year is wrong, ask the student council.");
+  if (branchLocked(v) && year !== v.user.year && !(year === v.user.year! + 1 && canMoveUp(db, v))) throw new UserError(`You can move up one year, once per academic year from ${yearBoundary}. If your year is wrong, ask the student council.`);
   // Others trust the name, so nobody can take someone else's after the council has checked it.
   if (v.user.verified && d.name !== v.user.name) throw new UserError("Your name was checked by the student council, so you can't change it here. If it is wrong, ask the council.");
   run(db, "update users set name = ?, bio = ?, branch = ?, year = ?, headline = ?, can_help = ?, interests = ?, listed = ? where id = ?",
