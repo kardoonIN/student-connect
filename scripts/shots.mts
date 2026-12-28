@@ -1,8 +1,9 @@
 // Takes phone and desktop screenshots: node scripts/shots.mts <out folder> "<sample person or ->" /path /path2
 import { chromium } from "playwright-core";
+import { browserChannel } from "./browser-channel.mts";
 const [out, person, ...paths] = process.argv.slice(2);
 const base = process.env.BASE ?? "http://localhost:3100";
-const browser = await chromium.launch({ channel: "msedge" });
+const browser = await chromium.launch({ channel: browserChannel() });
 await Promise.all([["phone", 360, 780], ["desktop", 1360, 860]].map(async ([label, width, height]) => {
   const ctx = await browser.newContext({ viewport: { width: +width, height: +height }, colorScheme: process.env.DARK ? "dark" : "light" });
   const page = await ctx.newPage();

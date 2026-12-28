@@ -36,6 +36,8 @@ Read `src/lib/permissions.ts`, `src/lib/act.ts`, `src/lib/db.ts`, `src/lib/schem
 
 **Checks.** `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`. Then test in a browser against a production build with throwaway data: set `SC_LOCAL=1`, `SC_DEMO=1` and `SC_DATA_DIR=<empty folder>`, run `npx next start -p 3200`, then `BASE=http://localhost:3200 node scripts/journeys.mts` (all journeys; `ONLY=<word>` runs the matching ones) and `node scripts/shots.mts <folder> "Aditi Rao" /path` (screenshots; in Git Bash set `MSYS_NO_PATHCONV=1`).
 
+Both scripts use installed Microsoft Edge by default. Set `BROWSER_CHANNEL=chrome` to use installed Google Chrome, including the camera check.
+
 **Secrets and jobs.** `lib/secrets.ts` locks what must be read again later; use it with an `about` text that names the row. `lib/config.ts` says what a public server needs. Work that must happen without a visitor goes into `JOBS` in `lib/jobs.ts` and must be safe to run twice.
 
 **Alerts.** `notify(db, userId, text, link)` always arrives at once. Add a topic from `lib/topics.ts` only for news that a person may turn off.
