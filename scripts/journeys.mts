@@ -6,9 +6,10 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium, type Page } from "playwright-core";
+import { browserChannel } from "./browser-channel.mts";
 
 const base = process.env.BASE ?? "http://localhost:3200";
-const browser = await chromium.launch({ channel: "msedge" });
+const browser = await chromium.launch({ channel: browserChannel() });
 const problems: string[] = [];
 async function as(name: string | null) {
   const page = await (await browser.newContext({ viewport: { width: 390, height: 800 }, reducedMotion: "reduce" })).newPage();
@@ -291,7 +292,7 @@ await Promise.all([
     // Kavya's camera sees Karan's phone.
     const file = join(mkdtempSync(join(tmpdir(), "pass-")), "camera.mjpeg");
     writeFileSync(file, picture!);
-    const cam = await chromium.launch({ channel: "msedge", args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${file}`] });
+    const cam = await chromium.launch({ channel: browserChannel(), args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${file}`] });
     try {
       const door = await (await cam.newContext({ viewport: { width: 390, height: 800 }, storageState: await k.context().storageState(), reducedMotion: "reduce" })).newPage();
       door.on("console", m => { if (m.type() === "error") problems.push(`door: ${m.text().slice(0, 200)}`); });
