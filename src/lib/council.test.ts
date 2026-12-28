@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { deleteAccount } from "./people";
 import { clashes } from "./clashes";
 import * as c from "./council";
@@ -106,14 +106,27 @@ describe("accounts", () => {
 });
 
 describe("events", () => {
-  it("approves once, and tells the creator and the club's followers", () => {
-    const e = event("Line follower");
-    c.decideEvent(db, who(JS), { id: e.id, ...yes });
-    expect(event("Line follower")).toMatchObject({ status: "approved", decided_by: id(JS) });
-    expect(told(DEV)).toMatch(/was approved/);
-    expect(told("Arjun Verma")).toMatch(/9 January 2027/);
-    expect(told(RIYA)).toBe("");
-    expect(() => c.decideEvent(db, who(TECH), { id: e.id, ...no })).toThrow(/already decided/);
+  it.each([
+    ["2026-12-27T18:29:00Z", "9 January 2027"],
+    ["2026-12-27T18:31:00Z", "10 January 2027"],
+    ["2029-12-30T19:00:00Z", "13 January 2030"],
+  ])("approves once, and tells the creator and the club's followers (seeded at %s)", (now, date) => {
+    // Sample event dates are relative to the IST day when the database opens.
+    db.close();
+    vi.useFakeTimers({ now: new Date(now), toFake: ["Date"] });
+    try {
+      db = openDb(":memory:");
+      const e = event("Line follower");
+      c.decideEvent(db, who(JS), { id: e.id, ...yes });
+      expect(event("Line follower")).toMatchObject({ status: "approved", decided_by: id(JS) });
+      expect(told(DEV)).toMatch(/was approved/);
+      expect(told("Arjun Verma")).toContain(`Robotics: ${e.title} on ${date}.`);
+      expect(told(RIYA)).toBe("");
+      expect(() => c.decideEvent(db, who(TECH), { id: e.id, ...no })).toThrow(/already decided/);
+    } finally {
+      vi.useRealTimers();
+      db.close();
+    }
   });
   it("sends back with a note and does not tell followers", () => {
     expect(() => c.decideEvent(db, who(JS), { id: event("Line follower").id, decision: "no" })).toThrow(/reason/);
