@@ -1,5 +1,5 @@
 import { all, one, type Application, type Audition, type Channel, type DB, type Event, type Listing, type Notice, type Paper, type Placement, type Plan, type Post, type Role, type Talk, type Team, type User } from "./db";
-import { sessionStart, todayIST } from "./format";
+import { sessionStartUTC, todayIST } from "./format";
 import { yearsOf } from "./options";
 
 /** `hostel` is set only while the hostel's secretary has confirmed that this person lives there. */
@@ -107,8 +107,8 @@ export function canSeeNotice(v: V, n: Notice): boolean {
     case "members": return isMember(v, n.club_id);
     case "alumni": return !student;
     case "branch": return student && v.user.branch === a;
-    // A class moves up in July and must not read what was written to the batch before it.
-    case "class": return student && v.user.branch === a && v.user.year === Number(b) && n.created_at >= sessionStart();
+    // A new class must not read what was written to the batch before it.
+    case "class": return student && v.user.branch === a && v.user.year === Number(b) && n.created_at >= sessionStartUTC();
     case "hostel": return v.hostel === Number(a);
     default: return student && kind === `year${v.user.year}`;
   }

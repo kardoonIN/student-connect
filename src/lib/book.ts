@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { allow, parse, UserError } from "./act";
 import { all, audit, one, run, type DB } from "./db";
-import { addDays, plural, sessionStart, todayIST } from "./format";
+import { addDays, plural, sessionStartUTC, startMonth, todayIST } from "./format";
 import { canReadBook, canWriteBook, type Viewer } from "./permissions";
 
 /*
@@ -12,18 +12,17 @@ import { canReadBook, canWriteBook, type Viewer } from "./permissions";
 export const KINDS = { plan: "Plan of the year", know: "Good to know", ask: "Who to ask" } as const;
 export type Kind = keyof typeof KINDS;
 export const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-/** The college year runs from July to June. */
-export const SESSION = [7, 8, 9, 10, 11, 12, 1, 2, 3, 4, 5, 6];
+export const SESSION = Array.from({ length: 12 }, (_, i) => (startMonth - 1 + i) % 12 + 1);
 export type Entry = { id: number; club_id: number; kind: Kind; month: number | null; title: string; body: string; updated_at: string; by: string | null; done: number };
 type Input = FormData | Record<string, unknown>;
 const Id = z.coerce.number().int();
 const TEAM_ONLY = "Only the team of this club can open its book.", WRITERS = "Only coordinators, and team members who look after the club page, can change the book.";
 
-/** A tick counts for one college year. In July the same plan starts fresh. */
+/** A tick counts for one college year. */
 export function book(db: DB, v: Viewer, clubId: number): Entry[] {
   allow(canReadBook(v, clubId), TEAM_ONLY);
   return all<Entry>(db, `select b.id, b.club_id, b.kind, b.month, b.title, b.body, b.updated_at, u.name by, coalesce(b.done_at >= ?, 0) done
-    from club_book b left join users u on u.id = b.updated_by where b.club_id = ? order by (coalesce(b.month, 7) + 5) % 12, b.id`, sessionStart(), clubId);
+    from club_book b left join users u on u.id = b.updated_by where b.club_id = ? order by (coalesce(b.month, ?) + 12 - ?) % 12, b.id`, sessionStartUTC(), clubId, startMonth, startMonth);
 }
 
 // The book outlives the people in it, so it never holds a private phone number.

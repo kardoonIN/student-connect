@@ -34,6 +34,8 @@ Read `src/lib/permissions.ts`, `src/lib/act.ts`, `src/lib/db.ts`, `src/lib/schem
 
 **Halls and exam mode.** `src/lib/clashes.ts` is the only place that compares halls and times. The event form, `createEvent`, `editEvent` and `decideEvent` all use it, and a taken hall needs `anyway`. Exam mode is `src/lib/exam.ts`; `inExams(v)` decides whether Home shows `src/app/exam-home.tsx`.
 
+**Academic year.** Set `COLLEGE.academicStartMonth` to 1–12 before deployment. The year begins on the first of that month at midnight in India. Each semester lasts six months. Changing the start month on a live installation changes class notice visibility, promotion eligibility and club plan resets. Review those effects before switching.
+
 **Checks.** `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`. Then test in a browser against a production build with throwaway data: set `SC_LOCAL=1`, `SC_DEMO=1` and `SC_DATA_DIR=<empty folder>`, run `npx next start -p 3200`, then `BASE=http://localhost:3200 node scripts/journeys.mts` (all journeys; `ONLY=<word>` runs the matching ones) and `node scripts/shots.mts <folder> "Aditi Rao" /path` (screenshots; in Git Bash set `MSYS_NO_PATHCONV=1`).
 
 Both scripts use installed Microsoft Edge by default. Set `BROWSER_CHANNEL=chrome` to use installed Google Chrome, including the camera check.

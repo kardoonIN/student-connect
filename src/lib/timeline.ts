@@ -1,5 +1,5 @@
 import { all, type DB } from "./db";
-import { sessionStart } from "./format";
+import { sessionStartUTC } from "./format";
 import { noticeById, type NoticeRow } from "./home";
 import { hasClass } from "./class";
 import { canSeeNotice, isVerified, type Viewer } from "./permissions";
@@ -19,7 +19,7 @@ export function timeline(db: DB, v: Viewer | null, from: Source, { limit = 20, b
   } else {
     if (from === "class" ? !hasClass(v) : !isVerified(v) || !v.hostel) return { items: [], next: null };
     a = from === "class" ? `class:${v!.user.branch}:${v!.user.year}` : `hostel:${v!.hostel}`;
-    if (from === "class") b = sessionStart();
+    if (from === "class") b = sessionStartUTC();
     sql = "select 'notice' kind, id, created_at at from notices where club_id is null and audience = ?1 and created_at >= ?2";
   }
   const [at, kind, id] = /^([\d :-]{19})~(post|notice)~(\d{1,9})$/.exec(before ?? "")?.slice(1) ?? ["9999", "z", "0"];
