@@ -78,7 +78,7 @@ export function startSetUp(db: DB, v: Viewer, key: string): string {
   allow(!isOn(db, v.user.id), "Two-step sign-in is already on.");
   sendCode(db, v.user.id, v.user.email, "If you did not set up two-step sign-in on Student Connect, someone knows your password. Change it now.");
   run(db, "insert or replace into two_steps (user_id, secret, session) values (?, ?, ?)", v.user.id, lock(randomBytes(20).toString("hex"), `two-step:${v.user.id}`), key);
-  return "We sent a code to your email.";
+  return "Check your email for a code.";
 }
 export const setUpKey = (db: DB, v: Viewer, key: string) => { const r = needsTwoStep(v) ? rowOf(db, v.user.id) : undefined; return r && !r.on_at && r.session === key ? secretOf(r) : null; };
 

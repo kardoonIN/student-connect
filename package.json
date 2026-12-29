@@ -13,6 +13,7 @@
   "dependencies": {
     "jsqr": "^1.4.0",
     "next": "16.5.3",
+    "nodemailer": "^11.4.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "sharp": "^0.35.6",
@@ -22,11 +23,14 @@
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/smtp-server": "^3.5.13",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
     "playwright-core": "^1.66.1",
+    "smtp-server": "^3.23.5",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vitest": "^5.1.2"

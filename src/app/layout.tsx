@@ -56,7 +56,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         </> : <><Link href="/search" aria-label="Search" className="glass grid size-11 place-items-center rounded-full"><Icon name="search" /></Link><Link href="/signin" className="btn btn-small">Sign in</Link></>} />
         <Main landing={!v}>
           {v && (v.user.suspended ? <Bar>Your account is suspended. Please speak to the student council.</Bar>
-            : !v.user.email_ok ? <Bar link={["/verify", "Enter the code"]}>We sent a code to your email. Enter it to finish signing up.</Bar>
+            : !v.user.email_ok ? <Bar link={["/verify", "Enter the code"]}>Enter the code from your email to finish signing up.</Bar>
             : !v.user.terms_at ? <Bar link={["/terms", "Read the rules"]}>We have new rules of use. Please read and accept them once.</Bar>
             : !v.user.verified && <Bar>The council is checking your account. You can look around now. Chat, applications and papers open once you are confirmed.</Bar>)}
           {children}
