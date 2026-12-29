@@ -5,6 +5,7 @@ import { mailProblem, PHONE_HELP, phoneOf } from "./contact";
 import { all, audit, one, run, type DB } from "./db";
 import { ALUMNI_BRANCHES, BRANCHES, yearsOf } from "./options";
 import { sendMail } from "./mail";
+import { smtpSettings } from "./smtp-settings";
 import { checkPassword, hashPassword } from "./password";
 import { eraseAccount } from "./people";
 import type { Viewer } from "./permissions";
@@ -41,6 +42,9 @@ function mustBeFree(db: DB, email: string, phone: string) {
 }
 
 export function sendCode(db: DB, userId: number, email: string, note = "If you did not ask to join Student Connect, you can ignore this letter.") {
+  if (process.env.NODE_ENV === "production" && process.env.SC_LOCAL !== "1" && !smtpSettings()) {
+    throw new UserError("Email verification is unavailable. Please contact the college office.");
+  }
   run(db, "delete from outbox where subject = ? and datetime(created_at) < datetime('now', '-1 hour')", SUBJECT);
   const sent = one<{ n: number; recent: number | null }>(db, `select count(*) n, max(datetime(created_at) > datetime('now', '-1 minute')) recent from outbox
     where to_email = ? and subject = ? and datetime(created_at) > datetime('now', '-1 hour')`, email, SUBJECT)!;
@@ -48,7 +52,7 @@ export function sendCode(db: DB, userId: number, email: string, note = "If you d
   if (sent.recent) throw new UserError("We have just sent a code. Wait one minute before you ask for another.");
   const code = String(randomInt(1_000_000)).padStart(6, "0");
   run(db, "insert or replace into email_codes (user_id, code_hash, tries, expires_at) values (?, ?, 0, datetime('now', '+15 minutes'))", userId, hashPassword(code));
-  sendMail(db, email, SUBJECT, `Your code is ${code}. It works for 15 minutes.\n\n${note}`);
+  sendMail(db, userId, email, SUBJECT, `Your code is ${code}. It works for 15 minutes.\n\n${note}`);
 }
 
 /** Makes an account that can do nothing until the person proves the email and the council confirms them. Returns its id. */
@@ -74,7 +78,7 @@ const waitsForCode = (v: Viewer) => !v.user.email_ok && !v.user.suspended;
 export function newCode(db: DB, v: Viewer): string {
   allow(waitsForCode(v), "Your email is already confirmed.");
   sendCode(db, v.user.id, v.user.email);
-  return "We sent a new code. The old one no longer works.";
+  return "Check your email for the new code. The old one no longer works.";
 }
 
 /** For someone who typed the wrong address. Only before the email is proved. */
@@ -85,7 +89,7 @@ export function changeEmail(db: DB, v: Viewer, input: Input): string {
   mustBeFree(db, email, "none");
   run(db, "update users set email = ? where id = ?", email, v.user.id);
   sendCode(db, v.user.id, email);
-  return `We sent a code to ${email}.`;
+  return `Check ${email} for your code.`;
 }
 
 /** Uses up the code from the email. Returns what is wrong and never throws it: `act` would undo the count of wrong tries. Do not call this inside `act`. */

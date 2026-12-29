@@ -71,7 +71,7 @@ This app would hold personal data of students. Please do all of this first:
 
 1. Get written permission from the college to use its name and keep student data, and from the examination office for question papers.
 2. Remove the sample people and posts. Never set `SC_DEMO` on a public server. The app refuses to start there with it, and without `SC_SECRET_KEYS`, `SC_DATA_DIR` and `SC_BACKUP_DIR`.
-3. Set up real email. Without it nobody can finish sign-up. Sending is not built in yet: see `src/lib/mail.ts`.
+3. Set up [SMTP verification email](docs/email.md) before opening registration. Development previews stay local.
 4. Use a real https address, and a server that keeps its disk. The data is one SQLite file, so hosts without a lasting disk will lose it.
 5. Every access rule is checked on the server and tested, but not a second time inside the database. Have someone review the security before launch.
 6. Have the college approve the rules of use, and check every helpline number yourself.

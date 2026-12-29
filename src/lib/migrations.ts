@@ -353,6 +353,18 @@ export const MIGRATIONS: (string | ((db: DatabaseSync) => void))[] = [
   `,
   // Kept empty, so that the numbers of later steps stay the same.
   "select 1",
+  `
+  create table verification_mail (
+    id text primary key,
+    user_id integer not null unique references email_codes(user_id) on delete cascade,
+    recipient text not null,
+    subject text not null,
+    payload text not null,
+    attempts integer not null default 0,
+    due_at text not null default (datetime('now'))
+  );
+  create index verification_mail_due on verification_mail(due_at);
+  `,
 ];
 
 /** Brings any database up to date. Safe to run on every start. */

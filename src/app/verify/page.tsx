@@ -25,7 +25,7 @@ export default async function Verify() {
   // Never in production: there the code is only in the letter.
   const letter = demoAllowed() ? lastMail(getDb(), user.email) : undefined;
   return (
-    <Page title="Enter your code" intro={<>We sent 6 numbers to <b className="wrap-anywhere">{user.email}</b>. They work for 15 minutes.</>}>
+    <Page title="Enter your code" intro={<>Check <b className="wrap-anywhere">{user.email}</b> for a 6-digit code. It expires 15 minutes after you request it.</>}>
       {letter && (
         <aside aria-label="Test letter" className="mb-5 rounded-card border-2 border-dashed border-field p-5">
           <p className="hint">This shows only on a development computer. No email was really sent.</p>

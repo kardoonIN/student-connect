@@ -5,6 +5,8 @@ import { all, DATA_DIR, getDb, run, type DB } from "./db";
 import { nowIST } from "./format";
 import { isOldLock, lock, unlock } from "./secrets";
 import { moveQueue } from "./waitlist";
+import { smtpSettings } from "./smtp-settings";
+import { startDelivery } from "./smtp";
 
 // Work that has to happen even when nobody opens a page. Each job is safe to run twice.
 
@@ -39,6 +41,8 @@ export function start() {
   }
   const db = getDb();
   lockAgain(db);
+  const settings = smtpSettings();
+  if (settings) startDelivery(db, settings);
   runJobs(db);
   setInterval(() => runJobs(getDb()), 60_000).unref();
 }
