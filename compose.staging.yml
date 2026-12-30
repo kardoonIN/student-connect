@@ -1,0 +1,31 @@
+services:
+  web:
+    image: student-connect:staging
+    build: .
+    ports: ["127.0.0.1:3481:3000"]
+    volumes:
+      - state:/state
+      - copies:/copies
+      - keys:/keys
+    environment:
+      SC_SMTP_HOST: smtp.resend.com
+      SC_SMTP_PORT: "587"
+      SC_SMTP_USER: resend
+      SC_SMTP_FROM: onboarding@resend.dev
+    command:
+      - sh
+      - -ec
+      - |
+        umask 077
+        if [ ! -s /keys/app ]; then
+          node -e "process.stdout.write('1:'+require('crypto').randomBytes(32).toString('hex'))" > /keys/app
+        fi
+        export SC_SECRET_KEYS="$$(cat /keys/app)"
+        if [ -s /keys/smtp ]; then
+          export SC_SMTP_PASS="$$(cat /keys/smtp)" SC_SMTP_ENABLED=1
+        fi
+        exec node node_modules/next/dist/bin/next start
+volumes:
+  state:
+  copies:
+  keys:

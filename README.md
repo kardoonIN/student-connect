@@ -83,3 +83,17 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). How the code is organised is in [docs/ar
 ## Licence
 
 [MIT](LICENSE). The list of Indian towns in `src/lib/places.json` comes from [GeoNames](https://www.geonames.org) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## Private Docker staging
+
+With Docker Compose running, build and start a local instance from the repository root.
+
+```sh
+docker compose -p sc-private -f compose.staging.yml up -d --build
+```
+
+Open http://127.0.0.1:3481 on the same machine. This instance uses sample data and a placeholder college domain. Keep it private and use fictional data only. The production build uses secure cookies, so use local HTTPS for authenticated browser testing if your browser blocks those cookies over HTTP.
+
+Compose keeps the database, backups and application keys in separate Docker volumes on the same machine. These backups do not protect against disk failure. Stop the instance without removing its volumes with `docker compose -p sc-private -f compose.staging.yml down`.
+
+Mail starts disabled on a fresh installation. If the keys volume already contains a nonempty `/keys/smtp` file, startup enables real Resend SMTP using the test sender. Keep credentials out of the repository. See [verification email](docs/email.md) for delivery requirements.
